@@ -1,0 +1,87 @@
+name: pr-gate
+
+# Gate de PR: executa o mesmo contrato local (scripts/quality/check.dart):
+# formatação, checker SDD, bootstrap, arquitetura, contrato OpenAPI, geração
+# (slang + client), flutter analyze, flutter test e o build Android dev. Regras
+# novas nascem no script, não neste YAML.
+#
+# LIGADO POR PADRÃO. Para desligar temporariamente, crie a variável de
+# repositório PR_GATE_ENABLED=false (Settings → Secrets and variables →
+# Actions → Variables). Com ela, os jobs são pulados sem alocar runner.
+#
+# PR em rascunho não roda nada: o gate roda ao abrir a PR pronta, a cada push
+# nela e quando o rascunho é marcado como pronto (ready_for_review).
+# Para bloquear o merge, marque `quality` e `build-android` como required
+# checks (ver docs/development-context/quality/quality-gates.md).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    # Nome curto e estável: é o contexto marcado como required check.
+    name: quality
+    if: vars.PR_GATE_ENABLED != 'false' && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # O gate compara com o merge-base da base da PR.
+          fetch-depth: 0
+
+      # Mesma versão do desenvolvimento; atualize junto com o Flutter local.
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+
+      # O pubspec declara .env como asset; o template não contém segredos.
+      - name: Criar .env a partir do template
+        run: cp .env.example .env
+
+      - name: Instalar dependências
+        run: flutter pub get
+
+      - name: Quality gates
+        run: dart run scripts/quality/check.dart all --base "${{ github.event.pull_request.base.sha }}"
+
+  build-android:
+    # Roda em paralelo ao `quality`; também é marcado como required check.
+    # Sem android/key.properties no CI, o debug usa a debug.keystore padrão:
+    # o APK só prova que o app compila, não é distribuído.
+    name: build-android
+    if: vars.PR_GATE_ENABLED != 'false' && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+          cache: true
+
+      - name: Criar .env a partir do template
+        run: cp .env.example .env
+
+      - name: Instalar dependências
+        run: flutter pub get
+
+      - name: Build Android dev (debug)
+        run: dart run scripts/quality/check.dart build

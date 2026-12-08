@@ -1,0 +1,5 @@
+key,pt-BR,en-US,es-ES
+appName,Boilerplate SDD,SDD Boilerplate,Boilerplate SDD
+retry,Tentar novamente,Try again,Intentar de nuevo
+errorNetwork,Sem conexão. Verifique a internet e tente novamente.,No connection. Check your internet and try again.,Sin conexión. Revisa tu internet e inténtalo de nuevo.
+errorGeneric,Algo deu errado. Tente novamente em instantes.,Something went wrong. Please try again shortly.,Algo salió mal. Inténtalo de nuevo en unos momentos.

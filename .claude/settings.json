@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(dart run scripts/quality/check.dart:*)",
+      "Bash(dart run scripts/sdd/check_specs.dart:*)",
+      "Bash(dart run scripts/architecture/check.dart:*)",
+      "Bash(dart run scripts/bootstrap/check.dart:*)",
+      "Bash(dart run scripts/openapi/check.dart:*)",
+      "Bash(dart run scripts/setup.dart:*)",
+      "Bash(dart run slang:*)",
+      "Bash(dart format:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(flutter test:*)",
+      "Bash(flutter pub get:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./android/key.properties)",
+      "Read(./**/*.jks)",
+      "Read(./**/*.keystore)",
+      "Read(./**/*.p12)",
+      "Read(./**/*.mobileprovision)",
+      "Bash(git push --force:*)",
+      "Bash(flutter build appbundle:*)",
+      "Bash(flutter build ipa:*)"
+    ]
+  }
+}

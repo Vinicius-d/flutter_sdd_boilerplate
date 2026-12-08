@@ -1,0 +1,19 @@
+# Configuração do gerador do client OpenAPI. Não rode o swagger_parser direto:
+# use `dart run scripts/openapi/generate.dart` (gera do snapshot) ou
+# `dart run scripts/openapi/sync.dart` (atualiza o snapshot do backend e gera).
+# A saída (lib/core/api/generated/) não é versionada.
+swagger_parser:
+  schema_path: contracts/backend-openapi.json
+  output_directory: lib/core/api/generated
+  name: app_api
+  language: dart
+  json_serializer: json_serializable
+  root_client: true
+  root_client_name: AppApi
+  put_clients_in_folder: true
+  enums_to_json: true
+  unknown_enum_value: true
+  # Cada método devolve HttpResponse<T>: o model tipado valida o contrato e o
+  # JSON bruto alimenta os fromJson/fromMap das entidades, sem perder campos
+  # que o backend envia sem documentar.
+  original_http_response: true

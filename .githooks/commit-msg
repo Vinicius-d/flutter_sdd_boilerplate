@@ -1,0 +1,17 @@
+#!/bin/sh
+# Valida Conventional Commits; a lógica fica em scripts/git/commit_msg.dart.
+# Ative com: git config core.hooksPath .githooks
+# Contorno pontual: git commit --no-verify.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Preserva o commit-msg local não versionado (.git/hooks).
+legacy="$(git rev-parse --git-common-dir)/hooks/commit-msg"
+if [ -f "$legacy" ]; then
+  if [ -x "$legacy" ]; then
+    "$legacy" "$@" || exit $?
+  else
+    sh "$legacy" "$@" || exit $?
+  fi
+fi
+
+exec dart run scripts/git/commit_msg.dart "$1"

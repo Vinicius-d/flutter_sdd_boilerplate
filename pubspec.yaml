@@ -1,0 +1,61 @@
+# TODO(bootstrap): nome do pacote (scripts/bootstrap/rename.dart).
+name: flutter_sdd_boilerplate
+description: "Boilerplate Flutter com Clean Architecture, BLoC e SDD."
+publish_to: "none"
+
+# Alterar a versão muda a tag criada pelo auto-tag na main; só com pedido
+# explícito (AGENTS.md).
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+  # Estado, navegação e DI (CLAUDE.md).
+  flutter_bloc: ^9.1.1
+  go_router: ^18.1.3
+  get_it: ^9.3.0
+
+  # Domínio e dados.
+  dartz: ^0.10.1
+  equatable: ^2.0.8
+  dio: ^5.9.2
+  retrofit: ^4.10.0
+  json_annotation: ^4.12.0
+  flutter_dotenv: ^6.0.1
+
+  # i18n (dart run slang).
+  slang: ^4.15.0
+  slang_flutter: ^4.15.0
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  mocktail: ^1.0.4
+  bloc_test: ^10.0.0
+  # Tooling de scripts/ (checker SDD, gates, scaffold, rename).
+  path: ^1.9.1
+  yaml: ^3.1.3
+  # Geração do client OpenAPI (dart run scripts/openapi/generate.dart).
+  # Versões fixas: o gerador precisa ser o mesmo em toda máquina e no CI,
+  # mesmo depois de um `flutter pub upgrade`.
+  swagger_parser: 1.45.0
+  build_runner: 2.15.1
+  retrofit_generator: 10.2.9
+  json_serializable: 6.14.1
+  # source_helper 1.4.0 quebra o json_serializable 6.14.1 (extensões
+  # duplicadas). Remover quando o json_serializable for atualizado.
+  source_helper: 1.3.13
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    # Somente valores públicos: o .env é empacotado no app (security-policy.md).
+    - .env

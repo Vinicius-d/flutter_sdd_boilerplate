@@ -1,0 +1,20 @@
+#!/bin/sh
+# Hook de pré-push: a lógica fica em scripts/quality/check.dart (Dart, portável).
+# Ative com: git config core.hooksPath .githooks
+# Os refs enviados pelo Git chegam no stdin e passam adiante.
+# Contorno: git push --no-verify (o pr-gate remoto continua valendo).
+cd "$(git rev-parse --show-toplevel)" || exit 1
+input=$(cat)
+
+# Preserva o pre-push local não versionado (.git/hooks), que deixaria de rodar
+# quando core.hooksPath passa a apontar para .githooks.
+legacy="$(git rev-parse --git-common-dir)/hooks/pre-push"
+if [ -f "$legacy" ]; then
+  if [ -x "$legacy" ]; then
+    printf '%s\n' "$input" | "$legacy" "$@" || exit $?
+  else
+    printf '%s\n' "$input" | sh "$legacy" "$@" || exit $?
+  fi
+fi
+
+printf '%s\n' "$input" | dart run scripts/quality/check.dart static --pre-push

@@ -1,0 +1,5 @@
+key,pt-BR,en-US,es-ES
+title,Início,Home,Inicio
+statusTitle,Status da API,API status,Estado de la API
+statusValue,"Situação: ${status}","Status: ${status}","Estado: ${status}"
+versionValue,"Versão: ${version}","Version: ${version}","Versión: ${version}"

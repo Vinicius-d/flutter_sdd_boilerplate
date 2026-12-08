@@ -1,0 +1,9 @@
+
+base_locale: pt-BR
+fallback_strategy: base_locale_empty_string
+input_directory: lib/i18n
+namespaces: true
+input_file_pattern: .i18n.csv
+output_directory: lib/generated
+output_file_name: strings.g.dart
+#output_format: multiple_files

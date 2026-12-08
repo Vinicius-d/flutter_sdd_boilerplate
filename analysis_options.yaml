@@ -1,0 +1,30 @@
+# Regras de lint do projeto. Não desabilite regras nem exclua arquivos para
+# fazer um gate passar (AGENTS.md); suprima pontualmente com `// ignore:` e
+# justificativa.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    # Código gerado pelo slang (dart run slang); não é editado à mão.
+    - lib/generated/**
+    # Client OpenAPI gerado por scripts/openapi/; recriado a cada gate.
+    - lib/core/api/generated/**
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    prefer_final_locals: true
+    avoid_unused_constructor_parameters: true
+    always_declare_return_types: true
+    always_specify_types: true
+    prefer_const_constructors: true
+    annotate_overrides: true
+    avoid_empty_else: true
+    avoid_function_literals_in_foreach_calls: true
+    avoid_relative_lib_imports: true
+    avoid_single_cascade_in_expression_statements: true
+    curly_braces_in_flow_control_structures: true
+    prefer_is_empty: true

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Sem verificação própria: só preserva o post-commit local não versionado
+# (.git/hooks), que deixaria de rodar quando core.hooksPath passa a apontar
+# para .githooks.
+legacy="$(git rev-parse --git-common-dir)/hooks/post-commit"
+[ -f "$legacy" ] || exit 0
+if [ -x "$legacy" ]; then
+  exec "$legacy" "$@"
+fi
+exec sh "$legacy" "$@"
